@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Check-In/Out System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Patient Self Check-In/Out</h1>
+            <p class="subtitle">Verify your identity to check in or out</p>
+        </header>
+
+        <!-- Landing Screen -->
+        <div id="landing-screen" class="screen active">
+            <div class="button-group">
+                <button class="primary-btn checkin-btn" onclick="showForm('checkin')">
+                    <span class="icon">✓</span>
+                    Check In
+                </button>
+                <button class="primary-btn checkout-btn" onclick="showForm('checkout')">
+                    <span class="icon">→</span>
+                    Check Out
+                </button>
+            </div>
+        </div>
+
+        <!-- Check-In/Out Form -->
+        <div id="form-screen" class="screen">
+            <h2 id="form-title">Check In</h2>
+            <form id="patient-form">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" required placeholder="Enter your first name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" required placeholder="Enter your last name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="primary-btn">Verify & Submit</button>
+                    <button type="button" class="secondary-btn" onclick="showLanding()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Screen -->
+        <div id="success-screen" class="screen">
+            <div class="success-message">
+                <div class="success-icon">✓</div>
+                <h2 id="success-title">Successfully Checked In!</h2>
+                <p id="success-details"></p>
+                <p class="timestamp" id="timestamp"></p>
+                <button class="primary-btn" onclick="showLanding()">Done</button>
+            </div>
+        </div>
+
+        <!-- Error Screen -->
+        <div id="error-screen" class="screen">
+            <div class="error-message">
+                <div class="error-icon">✕</div>
+                <h2>Verification Failed</h2>
+                <p id="error-details">Patient not found. Please check your information and try again.</p>
+                <button class="primary-btn" onclick="showForm()">Try Again</button>
+                <button class="secondary-btn" onclick="showLanding()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
